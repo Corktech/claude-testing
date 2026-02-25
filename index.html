@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="calculator">
+      <div class="display">
+        <div class="expression" id="expression" aria-label="Expression"></div>
+        <div class="result" id="result" aria-label="Result">0</div>
+      </div>
+
+      <div class="buttons">
+        <!-- Row 1: Scientific functions -->
+        <button class="btn scientific" onclick="applyScientific('sin')" title="Sine">sin</button>
+        <button class="btn scientific" onclick="applyScientific('cos')" title="Cosine">cos</button>
+        <button class="btn scientific" onclick="applyScientific('tan')" title="Tangent">tan</button>
+        <button class="btn scientific" onclick="applyScientific('sqrt')" title="Square root">√</button>
+        <button class="btn scientific" onclick="applyScientific('log')" title="Log base 10">log</button>
+        <button class="btn scientific" onclick="applyScientific('ln')" title="Natural log">ln</button>
+
+        <!-- Row 2: Constants and power -->
+        <button class="btn scientific" onclick="appendValue('Math.PI')" title="Pi (π)">π</button>
+        <button class="btn scientific" onclick="appendValue('Math.E')" title="Euler's number (e)">e</button>
+        <button class="btn scientific" onclick="applyScientific('sq')" title="Square (x²)">x²</button>
+        <button class="btn scientific" onclick="appendValue('**')" title="Power (xʸ)">xʸ</button>
+        <button class="btn scientific" onclick="appendValue('(')" title="Open parenthesis">(</button>
+        <button class="btn scientific" onclick="appendValue(')')" title="Close parenthesis">)</button>
+
+        <!-- Row 3: Clear controls + divide -->
+        <button class="btn clear-all" onclick="allClear()" title="All Clear">AC</button>
+        <button class="btn clear" onclick="clearEntry()" title="Clear entry">C</button>
+        <button class="btn clear" onclick="backspace()" title="Backspace">⌫</button>
+        <button class="btn operator" onclick="toggleSign()" title="Toggle sign">+/−</button>
+        <button class="btn operator" onclick="appendValue('%')" title="Modulo">%</button>
+        <button class="btn operator" onclick="appendValue('/')" title="Divide">÷</button>
+
+        <!-- Row 4 -->
+        <button class="btn number" onclick="appendValue('7')">7</button>
+        <button class="btn number" onclick="appendValue('8')">8</button>
+        <button class="btn number" onclick="appendValue('9')">9</button>
+        <button class="btn operator" onclick="appendValue('*')" title="Multiply">×</button>
+        <button class="btn scientific" onclick="applyScientific('abs')" title="Absolute value">|x|</button>
+        <button class="btn scientific" onclick="applyScientific('cbrt')" title="Cube root">∛</button>
+
+        <!-- Row 5 -->
+        <button class="btn number" onclick="appendValue('4')">4</button>
+        <button class="btn number" onclick="appendValue('5')">5</button>
+        <button class="btn number" onclick="appendValue('6')">6</button>
+        <button class="btn operator" onclick="appendValue('-')" title="Subtract">−</button>
+        <button class="btn scientific" onclick="appendValue('Math.PI/180*')" title="Degrees to radians">deg</button>
+        <button class="btn scientific" onclick="appendValue('1/')" title="Reciprocal">1/x</button>
+
+        <!-- Row 6 -->
+        <button class="btn number" onclick="appendValue('1')">1</button>
+        <button class="btn number" onclick="appendValue('2')">2</button>
+        <button class="btn number" onclick="appendValue('3')">3</button>
+        <button class="btn operator" onclick="appendValue('+')" title="Add">+</button>
+        <button class="btn scientific" onclick="applyScientific('floor')" title="Floor">⌊x⌋</button>
+        <button class="btn scientific" onclick="applyScientific('ceil')" title="Ceiling">⌈x⌉</button>
+
+        <!-- Row 7 -->
+        <button class="btn number wide" onclick="appendValue('0')">0</button>
+        <button class="btn number" onclick="appendValue('.')">.</button>
+        <button class="btn equals" onclick="calculate()" title="Equals">=</button>
+      </div>
+    </div>
+
+    <div class="history-panel">
+      <div class="history-header">
+        <span>History</span>
+        <button class="btn-clear-history" onclick="clearHistory()" title="Clear history">Clear</button>
+      </div>
+      <ul class="history-list" id="historyList">
+        <li class="history-empty">No calculations yet</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+/* =========================================
+   Scientific Calculator — style.css
+   ========================================= */
+
+:root {
+  --bg-page: #1a1a2e;
+  --bg-calc: #16213e;
+  --bg-display: #0f3460;
+  --bg-btn-number: #1e3a5f;
+  --bg-btn-operator: #e94560;
+  --bg-btn-scientific: #0f3460;
+  --bg-btn-clear: #533483;
+  --bg-btn-clear-all: #e94560;
+  --bg-btn-equals: #4ecca3;
+  --bg-history: #16213e;
+
+  --text-primary: #eaeaea;
+  --text-dim: #a0aec0;
+  --text-result: #ffffff;
+  --text-equals: #0f3460;
+  --text-operator: #ffffff;
+
+  --btn-radius: 8px;
+  --calc-radius: 16px;
+  --gap: 8px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  --transition: 0.1s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* =========================================
+   App Layout
+   ========================================= */
+.app {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* =========================================
+   Calculator
+   ========================================= */
+.calculator {
+  background: var(--bg-calc);
+  border-radius: var(--calc-radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  flex: 1;
+  min-width: 380px;
+}
+
+/* =========================================
+   Display
+   ========================================= */
+.display {
+  background: var(--bg-display);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  word-break: break-all;
+}
+
+.expression {
+  font-size: 14px;
+  color: var(--text-dim);
+  min-height: 20px;
+  text-align: right;
+  width: 100%;
+}
+
+.result {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-result);
+  text-align: right;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   Button Grid
+   ========================================= */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--gap);
+}
+
+.btn {
+  padding: 14px 8px;
+  border: none;
+  border-radius: var(--btn-radius);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), opacity var(--transition);
+  color: var(--text-primary);
+  background: var(--bg-btn-number);
+  outline: none;
+  user-select: none;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn:active {
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+
+/* Button types */
+.btn.number {
+  background: var(--bg-btn-number);
+}
+
+.btn.operator {
+  background: var(--bg-btn-operator);
+  color: var(--text-operator);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.btn.scientific {
+  background: var(--bg-btn-scientific);
+  font-size: 12px;
+}
+
+.btn.clear {
+  background: var(--bg-btn-clear);
+}
+
+.btn.clear-all {
+  background: var(--bg-btn-clear-all);
+  font-weight: 700;
+}
+
+.btn.equals {
+  background: var(--bg-btn-equals);
+  color: var(--text-equals);
+  font-size: 24px;
+  font-weight: 700;
+  grid-column: span 2;
+}
+
+.btn.wide {
+  grid-column: span 2;
+}
+
+/* =========================================
+   History Panel
+   ========================================= */
+.history-panel {
+  background: var(--bg-history);
+  border-radius: var(--calc-radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  width: 240px;
+  max-height: 540px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.btn-clear-history {
+  background: none;
+  border: 1px solid var(--text-dim);
+  color: var(--text-dim);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-clear-history:hover {
+  background: var(--text-dim);
+  color: var(--bg-calc);
+}
+
+.history-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--bg-btn-scientific);
+  border-radius: 2px;
+}
+
+.history-item {
+  background: var(--bg-btn-scientific);
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.history-item:hover {
+  background: var(--bg-display);
+}
+
+.history-item .hist-expr {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+.history-item .hist-result {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-result);
+}
+
+.history-empty {
+  font-size: 13px;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* =========================================
+   Keyboard focus indicator
+   ========================================= */
+.btn:focus-visible {
+  outline: 2px solid var(--bg-btn-equals);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   Responsive: stack on small screens
+   ========================================= */
+@media (max-width: 680px) {
+  .app {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .calculator {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .history-panel {
+    width: 100%;
+    max-height: 200px;
+  }
+}
